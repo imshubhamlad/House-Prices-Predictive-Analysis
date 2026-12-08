@@ -54,8 +54,8 @@ The project evolved through multiple modelling experiments. The final V3 workflo
 - Imputed `LotFrontage` using neighborhood-level information rather than a global median.
 - Applied `log1p` transformations to highly skewed numerical predictors.
 - Checked and removed known extreme `GrLivArea` observations that could distort model fitting.
-- Compared models using cross-validation before tuning the selected model.
-- Added XGBoost and a simple model blend as part of the final experimentation.
+- Compared Linear Regression, Ridge, Lasso, Random Forest and XGBoost with 5-fold cross-validation before tuning the winner.
+- Tuned the best model (Lasso, CV RMSE 0.110) and blended it with tuned Ridge (CV RMSE 0.112) using inverse-RMSE weights. XGBoost was evaluated but not used in the final blend, since the regularized linear models scored better in CV.
 
 ## Model Evaluation
 
@@ -67,20 +67,22 @@ The final V3 notebook reports a Kaggle score of **0.12506**, improving on the ea
 
 ```text
 House-Prices-Predictive-Analysis/
-├── House_Price_Model_V3.ipynb          # Main modelling notebook
-├── House_price_regression_v1_0.ipynb   # Earlier experiment
-├── Regression Model V2_Failed.ipynb    # Earlier experiment / learning iteration
+├── House_Price_Model_V3.ipynb          # Final modelling notebook
+├── submissionV3.csv                    # Final submission (Kaggle score 0.12506)
 ├── train.csv                           # Training dataset
 ├── test.csv                            # Testing dataset
 ├── sample_submission.csv               # Kaggle submission format
-├── submission_v1.csv                   # Earlier submission
-├── submissionV2.csv                    # Earlier submission
-└── submissionV3.csv                    # Latest submission
+├── requirements.txt
+└── experiments/                        # Earlier iterations, kept to show the progression
+    ├── House_Price_Model_V1.ipynb      # V1 baseline (Kaggle 0.14337)
+    ├── House_Price_Model_V2.ipynb      # V2 (Kaggle 0.14663), see lessons below
+    ├── submission_v1.csv
+    └── submission_v2.csv
 ```
 
 ## Key Learning
 
-The project demonstrates that model performance depends not only on the choice of algorithm, but also on data preparation, feature representation, validation strategy, and disciplined model selection. The progression from V1 to V3 was used to identify sources of noise and improve the overall modelling pipeline.
+The project demonstrates that model performance depends not only on the choice of algorithm, but also on data preparation, feature representation, validation strategy, and disciplined model selection. The progression from V1 to V3 was used to identify sources of noise and improve the overall modelling pipeline. V2 scored worse than V1 because of noisy preprocessing and a code mistake that tuned the wrong model; fixing those, adding scaling and making model selection data-driven produced V3.
 
 ## Technologies
 
